@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lunch type</title>
+</head>
+<body>
+    <h1>Lunch type</h1>
+    <p>Date: <span id="target_date" ></span></p>
+    <p>Type: <span id="type_name"></span></p>
+    <script>
+        function toOrdinal(date) {
+            return Math.floor(Date.UTC(
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate()
+            ) / 86400000) + 719163;
+        }
+
+        // Initialize variables
+        let d = new Date();
+        let dateView = document.querySelector("#target_date");
+        let nameView = document.querySelector("#type_name");
+
+        // Set target date
+        dateView.innerText = `${d.getDate()}`
+        dateView.innerText +=  `-${d.getMonth() + 1}-${d.getFullYear()}`;
+
+        // Find lunch type
+        let ord = toOrdinal(new Date(d.getFullYear(), d.getMonth(),
+            d.getDate()));
+        console.log(ord);
+        let type = "";
+        if (ord % 2 == 0) {
+            type = 'rice';
+        } else {
+            type = 'chappati';
+        }
+        nameView.innerText = type;
+    </script>
+</body>
+</html>
