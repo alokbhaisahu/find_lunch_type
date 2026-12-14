@@ -8,6 +8,9 @@
     <h1>Lunch type</h1>
     <p>Date: <span id="target_date" ></span></p>
     <p>Type: <span id="type_name"></span></p>
+
+    <label for="date_selector">Select date:</label>
+    <input id="date_selector" type="date" value="">
     <script>
         function toOrdinal(date) {
             return Math.floor(Date.UTC(
@@ -17,26 +20,42 @@
             ) / 86400000) + 719163;
         }
 
+        function showTypeForDate(date) {
+            let d = date;
+
+            // Set target date
+            dateView.innerText = `${d.getDate()}`
+            dateView.innerText +=  `-${d.getMonth() + 1}-${d.getFullYear()}`;
+
+            // Find lunch type
+            let ord = toOrdinal(new Date(d.getFullYear(), d.getMonth(),
+                d.getDate()));
+            let type = "";
+            if (ord % 2 == 0) {
+                type = 'rice';
+            } else {
+                type = 'chappati';
+            }
+            nameView.innerText = type;
+
+            // Reset selector
+            document.querySelector("#date_selector")
+            .value = "";
+        }
+
         // Initialize variables
-        let d = new Date();
+        let today = new Date();
         let dateView = document.querySelector("#target_date");
         let nameView = document.querySelector("#type_name");
 
-        // Set target date
-        dateView.innerText = `${d.getDate()}`
-        dateView.innerText +=  `-${d.getMonth() + 1}-${d.getFullYear()}`;
+        // Show lunch type for any date of choice
+        document.querySelector("#date_selector")
+            .addEventListener("change", function(e) {
+                showTypeForDate(new Date(e.currentTarget.value));
+            });
 
-        // Find lunch type
-        let ord = toOrdinal(new Date(d.getFullYear(), d.getMonth(),
-            d.getDate()));
-        console.log(ord);
-        let type = "";
-        if (ord % 2 == 0) {
-            type = 'rice';
-        } else {
-            type = 'chappati';
-        }
-        nameView.innerText = type;
+        // Preload for today
+        showTypeForDate(today);
     </script>
 </body>
 </html>
